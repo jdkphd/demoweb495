@@ -1,0 +1,78 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Dynamic aesthetic token wiring driven by Tweaks */
+.vespera-root {
+  font-family: var(--twk-body-font, 'DM Sans', sans-serif);
+  font-size: var(--twk-body-size, 16px);
+  line-height: var(--twk-body-lh, 1.62);
+  letter-spacing: var(--twk-body-tracking, 0em);
+  font-weight: var(--twk-body-weight, 400);
+  background-color: var(--twk-bg);
+  color: var(--twk-text);
+  transition: background-color var(--twk-motion, 180ms) cubic-bezier(0.16, 1, 0.3, 1),
+              color var(--twk-motion, 180ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vespera-display {
+  font-family: var(--twk-display-font, 'Plus Jakarta Sans', sans-serif);
+  letter-spacing: var(--twk-display-tracking, -0.025em);
+  font-weight: var(--twk-display-weight, 600);
+  text-wrap: var(--twk-heading-wrap, balance);
+}
+
+.vespera-mono {
+  font-family: var(--twk-mono-font, 'JetBrains Mono', monospace);
+  font-variant-numeric: tabular-nums;
+}
+
+.vespera-measure {
+  max-width: var(--twk-body-measure, 68ch);
+}
+
+.vespera-lead-drop::first-letter {
+  float: left;
+  font-family: var(--twk-display-font, 'Plus Jakarta Sans', sans-serif);
+  font-size: 3.1em;
+  line-height: 0.85;
+  padding-right: 0.14em;
+  padding-top: 0.06em;
+  font-weight: 600;
+  color: var(--twk-accent);
+}
+
+.vespera-bg-grid {
+  background-image: linear-gradient(to right, var(--twk-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--twk-grid-line) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.vespera-bg-dots {
+  background-image: radial-gradient(var(--twk-grid-dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.vespera-bg-ruled {
+  background-image: linear-gradient(to bottom, transparent 31px, var(--twk-grid-line) 32px);
+  background-size: 100% 32px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vespera-root,
+  .vespera-root * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
